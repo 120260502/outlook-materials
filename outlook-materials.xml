@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xsi:type="MailApp">
+  <Id>6f1c0f52-3c0a-4a0e-9b7e-2d5c81a4e7b3</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>黃漢威</ProviderName>
+  <DefaultLocale>zh-TW</DefaultLocale>
+  <DisplayName DefaultValue="寫信素材庫"/>
+  <Description DefaultValue="寫信時從側邊欄插入圖片、型錄和回覆範本。"/>
+  <IconUrl DefaultValue="https://120260502.github.io/outlook-materials/mail-icon.png"/>
+  <HighResolutionIconUrl DefaultValue="https://120260502.github.io/outlook-materials/mail-icon.png"/>
+  <SupportUrl DefaultValue="https://120260502.github.io/outlook-materials/mail.html"/>
+  <Hosts><Host Name="Mailbox"/></Hosts>
+  <Requirements><Sets><Set Name="Mailbox" MinVersion="1.8"/></Sets></Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemEdit"><DesktopSettings><SourceLocation DefaultValue="https://120260502.github.io/outlook-materials/mail.html"/></DesktopSettings></Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements><bt:Sets DefaultMinVersion="1.8"><bt:Set Name="Mailbox"/></bt:Sets></Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="matGroup">
+                <Label resid="lbl"/>
+                <Control xsi:type="Button" id="matOpen">
+                  <Label resid="lbl"/>
+                  <Supertip><Title resid="lbl"/><Description resid="tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="ico"/><bt:Image size="32" resid="ico"/><bt:Image size="80" resid="ico"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><SourceLocation resid="url"/></Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images><bt:Image id="ico" DefaultValue="https://120260502.github.io/outlook-materials/mail-icon.png"/></bt:Images>
+      <bt:Urls><bt:Url id="url" DefaultValue="https://120260502.github.io/outlook-materials/mail.html"/></bt:Urls>
+      <bt:ShortStrings><bt:String id="lbl" DefaultValue="寫信素材庫"/></bt:ShortStrings>
+      <bt:LongStrings><bt:String id="tip" DefaultValue="打開側邊欄，插入圖片、型錄或回覆範本。"/></bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
